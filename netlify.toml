@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Publishes SENEMARKET (senemarket/). It has its own lockfile and is not an npm
+# workspace, because it needs React 18 and Tailwind 3 while client/ is on newer
+# majors. To publish the FreeLLMAPI dashboard instead, delete this file: the
+# project's own build settings still point at client/.
+[build]
+  command = "npm ci --prefix senemarket --include=dev && npm run build --prefix senemarket"
+  publish = "senemarket/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
